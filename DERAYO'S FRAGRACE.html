@@ -1,0 +1,1123 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="ESSENCE — discover perfumes, body mists, deodorants and home fragrance."
+    />
+    <title>DERAYO'FRAGRANCE | Fragrance & Beauty</title>
+    <style>
+      :root {
+        --ink: #17130f;
+        --gold: #c49a55;
+        --gold2: #e0bd7b;
+        --cream: #f7f3ec;
+        --muted: #766f66;
+        --line: #e8e0d4;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      button {
+        border-radius: 999px;
+      }
+      html {
+        scroll-behavior: smooth;
+      }
+      body {
+        margin: 0;
+        background: #fff;
+        color: var(--ink);
+        font-family: Arial, Helvetica, sans-serif;
+      }
+      header {
+        position: sticky;
+        top: 0;
+        z-index: 20;
+        background: #fff;
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 4px 18px #1c160b0b;
+      }
+      .topline {
+        background: #17130f;
+        color: #f5e9d3;
+        text-align: center;
+        padding: 9px 12px;
+        font-size: 11px;
+        letter-spacing: 2px;
+      }
+      .nav {
+        max-width: 1300px;
+        margin: auto;
+        padding: 18px 24px;
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        justify-content: space-between;
+        flex-wrap: wrap;
+      }
+      .logo {
+        font-family: Georgia, serif;
+        font-size: 30px;
+        letter-spacing: 5px;
+        font-weight: bold;
+        color: #211a12;
+        text-decoration: none;
+      }
+      .navlinks {
+        display: flex;
+        gap: 9px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .navbtn,
+      .cta {
+        border: 0;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--gold);
+        color: #fff;
+        padding: 12px 17px;
+        border-radius: 999px;
+        font-size: 11px;
+        letter-spacing: 1.1px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+      .navbtn:hover,
+      .cta:hover {
+        background: #98713b;
+        transform: translateY(-1px);
+      }
+      .bag {
+        background: #211a12;
+      }
+      .hero {
+        min-height: 470px;
+        background:
+          linear-gradient(90deg, #17130fe8, #17130f45),
+          url("https://images.unsplash.com/photo-1594035910387-fea47794261f?auto=format&fit=crop&w=1900&q=85")
+            center/cover;
+        display: flex;
+        align-items: center;
+        color: white;
+      }
+      .hero-inner {
+        max-width: 1200px;
+        width: 100%;
+        margin: auto;
+        padding: 75px 28px;
+      }
+      .eyebrow {
+        letter-spacing: 4px;
+        color: var(--gold2);
+        font-size: 11px;
+        font-weight: bold;
+      }
+      h1 {
+        font:
+          normal clamp(42px, 7vw, 78px)/1.03 Georgia,
+          serif;
+        max-width: 650px;
+        margin: 20px 0;
+      }
+      .hero p {
+        color: #eee4d8;
+        line-height: 1.8;
+        max-width: 470px;
+        margin-bottom: 28px;
+      }
+      .section {
+        max-width: 1300px;
+        margin: auto;
+        padding: 58px 24px;
+      }
+      .section-head {
+        display: flex;
+        justify-content: space-between;
+        align-items: end;
+        gap: 20px;
+        flex-wrap: wrap;
+        margin-bottom: 24px;
+      }
+      h2 {
+        font:
+          normal 36px Georgia,
+          serif;
+        margin: 0 0 8px;
+      }
+      .sub {
+        color: var(--muted);
+        font-size: 14px;
+      }
+      .categories {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 14px;
+      }
+      .cat {
+        padding: 25px 18px;
+        background: var(--cream);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        text-align: left;
+        cursor: pointer;
+        min-height: 110px;
+      }
+      .cat strong {
+        display: block;
+        font:
+          24px Georgia,
+          serif;
+        margin-bottom: 8px;
+      }
+      .cat span {
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .toolbar {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin: 24px 0;
+      }
+      input,
+      select {
+        border: 1px solid var(--line);
+        padding: 13px 14px;
+        font-size: 14px;
+        background: white;
+        color: var(--ink);
+        border-radius: 2px;
+      }
+      #search {
+        flex: 1;
+        min-width: 210px;
+      }
+      .products {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 22px;
+      }
+      .card {
+        border: 1px solid var(--line);
+        background: white;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+      .photo {
+        height: 260px;
+        background: #f3eee6;
+        position: relative;
+        overflow: hidden;
+      }
+      .photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        padding: 8px;
+        background: #f8f5ef;
+        transition: transform 0.45s;
+      }
+      .no-photo {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f3eee6, #e7d9c2);
+        color: #9a7849;
+        font-size: 11px;
+        letter-spacing: 1.5px;
+        text-align: center;
+      }
+      .card:hover .photo img {
+        transform: scale(1.04);
+      }
+      .tag {
+        position: absolute;
+        top: 12px;
+        left: 12px;
+        background: #fff;
+        color: #51402a;
+        padding: 7px 9px;
+        font-size: 10px;
+        letter-spacing: 1px;
+      }
+      .cardbody {
+        padding: 16px;
+        display: flex;
+        flex-direction: column;
+        flex: 1;
+      }
+      .brand {
+        font-size: 10px;
+        letter-spacing: 1.5px;
+        color: #9a7849;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+      .card h3 {
+        font:
+          19px Georgia,
+          serif;
+        margin: 0 0 8px;
+        line-height: 1.25;
+      }
+      .desc {
+        font-size: 12px;
+        color: var(--muted);
+        line-height: 1.5;
+        min-height: 36px;
+      }
+      .price {
+        font-weight: bold;
+        margin: 13px 0;
+        font-size: 15px;
+      }
+      .add {
+        margin-top: auto;
+        width: 100%;
+        border: 0;
+        background: #211a12;
+        color: white;
+        padding: 13px;
+        letter-spacing: 1px;
+        font-size: 11px;
+        cursor: pointer;
+      }
+      .add:hover {
+        background: var(--gold);
+      }
+      .empty {
+        padding: 45px;
+        text-align: center;
+        color: var(--muted);
+        grid-column: 1/-1;
+      }
+      .about {
+        background: var(--cream);
+      }
+      .about-inner {
+        max-width: 900px;
+        margin: auto;
+        text-align: center;
+        padding: 65px 24px;
+      }
+      .about p {
+        color: var(--muted);
+        line-height: 1.9;
+      }
+      footer {
+        background: #17130f;
+        color: #eee4d8;
+        padding: 42px 24px;
+        text-align: center;
+      }
+      footer .logo {
+        color: #fff;
+      }
+      footer p {
+        font-size: 12px;
+        color: #c8bba9;
+        line-height: 1.8;
+      }
+      .overlay {
+        position: fixed;
+        inset: 0;
+        background: #0008;
+        z-index: 50;
+        display: none;
+      }
+      .overlay.show {
+        display: block;
+      }
+      .drawer {
+        position: absolute;
+        right: 0;
+        top: 0;
+        height: 100%;
+        width: min(440px, 100%);
+        background: #fff;
+        padding: 24px;
+        overflow: auto;
+      }
+      .drawerhead {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 1px solid var(--line);
+        padding-bottom: 16px;
+      }
+      .close {
+        border: 0;
+        background: none;
+        font-size: 26px;
+        cursor: pointer;
+        width: 38px;
+        height: 38px;
+        display: inline-grid;
+        place-items: center;
+        border-radius: 50%;
+      }
+      .cartrow {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 10px;
+        padding: 16px 0;
+        border-bottom: 1px solid var(--line);
+        font-size: 13px;
+      }
+      .qty {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 8px;
+      }
+      .qty button {
+        border: 1px solid var(--line);
+        background: white;
+        padding: 4px 9px;
+        cursor: pointer;
+      }
+      .total {
+        display: flex;
+        justify-content: space-between;
+        font-weight: bold;
+        font-size: 18px;
+        padding: 20px 0;
+      }
+      .checkout {
+        width: 100%;
+        padding: 15px;
+        background: #1b1712;
+        color: white;
+        border: 0;
+        cursor: pointer;
+        letter-spacing: 1px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 9px;
+      }
+      .payment-options {
+        display: grid;
+        gap: 10px;
+        padding: 18px 0;
+      }
+      .payment-option {
+        display: grid;
+        grid-template-columns: auto 1fr;
+        gap: 10px;
+        align-items: start;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 12px;
+        cursor: pointer;
+      }
+      .payment-option:has(input:checked) {
+        border-color: var(--gold);
+        background: #fbf7ef;
+      }
+      .payment-option input {
+        width: 16px;
+        height: 16px;
+        margin: 3px 0 0;
+      }
+      .payment-option strong,
+      .payment-option small {
+        display: block;
+      }
+      .payment-option small {
+        color: var(--muted);
+        margin-top: 4px;
+        line-height: 1.4;
+      }
+      .opay-details {
+        display: none;
+        margin: 0 0 12px;
+        padding: 12px;
+        border-radius: 12px;
+        background: #17130f;
+        color: #fff;
+        font-size: 13px;
+        line-height: 1.7;
+      }
+      .opay-details.show {
+        display: block;
+      }
+      .copy-account {
+        border: 1px solid #ffffff55;
+        background: transparent;
+        color: #fff;
+        padding: 7px 10px;
+        cursor: pointer;
+        margin-top: 6px;
+        font-size: 12px;
+      }
+      .social-links {
+        display: flex;
+        justify-content: center;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .social-button {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 44px;
+      }
+      .social-icon {
+        width: 22px;
+        height: 22px;
+        display: block;
+        flex: 0 0 22px;
+      }
+      .note {
+        font-size: 11px;
+        color: #84796b;
+        line-height: 1.6;
+      }
+      @media (max-width: 900px) {
+        .products {
+          grid-template-columns: repeat(3, 1fr);
+        }
+        .categories {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+      @media (max-width: 620px) {
+        .nav {
+          justify-content: center;
+        }
+        .navlinks {
+          justify-content: center;
+        }
+        .logo {
+          width: 100%;
+          text-align: center;
+        }
+        .navbtn {
+          padding: 11px 12px;
+          font-size: 10px;
+        }
+        .products {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 10px;
+        }
+        .photo {
+          height: 190px;
+        }
+        .section {
+          padding: 42px 14px;
+        }
+        .hero {
+          min-height: 420px;
+        }
+        .cardbody {
+          padding: 12px;
+        }
+        .card h3 {
+          font-size: 16px;
+        }
+      }
+      @media (max-width: 390px) {
+        .products {
+          grid-template-columns: 1fr 1fr;
+        }
+        .photo {
+          height: 155px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <div class="topline">
+        A LITTLE LUXURY, EVERY DAY · FRAGRANCE & HOME SCENTS
+      </div>
+      <nav class="nav">
+        <a class="logo" href="#home">DERAYO'S FRAGRANCE</a>
+        <div class="navlinks">
+          <a class="navbtn" href="#home">HOME</a
+          ><a class="navbtn" href="#categories">SHOP BY CATEGORY</a
+          ><a class="navbtn" href="#shop">FRAGRANCES</a
+          ><a class="navbtn" href="#about">ABOUT</a
+          ><a class="navbtn" href="#contact">CONTACT</a
+          ><button class="navbtn bag" onclick="openCart()">
+            BAG (<span id="bagCount">0</span>)
+          </button>
+        </div>
+      </nav>
+    </header>
+    <main id="home">
+      <section class="hero">
+        <div class="hero-inner">
+          <div class="eyebrow">DERAYO'S FRAGRANCE MUSEUM</div>
+          <h1>The goal is<br />to smell Nice.</h1>
+          <p>
+            Explore perfumes, body mists, everyday freshness and beautiful home
+            fragrances, all in one place.
+          </p>
+          <a class="cta" href="#shop">SHOP THE COLLECTION</a>
+        </div>
+      </section>
+      <section class="section" id="categories">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">DISCOVER YOUR FAVOURITE</div>
+            <h2>Shop by category</h2>
+            <div class="sub">A fragrance for every mood and moment.</div>
+          </div>
+        </div>
+        <div class="categories">
+          <button class="cat" onclick="filterCategory('Perfumes')">
+            <strong>Perfumes</strong
+            ><span>Designer, niche & Arabic scents</span></button
+          ><button class="cat" onclick="filterCategory('Body Sprays')">
+            <strong>Body sprays</strong
+            ><span>Fresh mists for every day</span></button
+          ><button class="cat" onclick="filterCategory('Deodorants')">
+            <strong>Deodorants</strong
+            ><span>Daily freshness & protection</span></button
+          ><button class="cat" onclick="filterCategory('Diffusers')">
+            <strong>Home fragrance</strong
+            ><span>Diffusers and room sprays</span>
+          </button>
+        </div>
+      </section>
+      <section class="section" id="shop">
+        <div class="section-head">
+          <div>
+            <div class="eyebrow">THE COLLECTION</div>
+            <h2>Shop all products</h2>
+            <div class="sub" id="resultCount">Explore the collection</div>
+          </div>
+          <a class="cta" href="#shop">SHOP THE COLLECTION</a>
+        </div>
+        <div class="toolbar">
+          <input
+            id="search"
+            placeholder="Search perfumes, brands or products..."
+            oninput="render()"
+          /><select id="category" onchange="render()">
+            <option value="All">All categories</option>
+            <option>Perfumes</option>
+            <option>Body Sprays</option>
+            <option>Deodorants</option>
+            <option>Diffusers</option></select
+          ><select id="sort" onchange="render()">
+            <option value="featured">Featured</option>
+            <option value="low">Price: low to high</option>
+            <option value="high">Price: high to low</option>
+            <option value="az">Name: A–Z</option>
+          </select>
+        </div>
+        <div class="products" id="products"></div>
+      </section>
+      <section class="about" id="about">
+        <div class="about-inner">
+          <div class="eyebrow">WELCOME TO DERAYO'S FRAGRANCE</div>
+          <h2>Make every moment memorable.</h2>
+          <p>
+            DERAYO'S FRAGRANCE brings together fragrance inspiration,
+            personal-care favourites and home scents. Browse the collection, add
+            your favourites to your bag and contact us to complete your order.
+          </p>
+          <a class="cta" href="#shop">SHOP THE COLLECTION</a>
+        </div>
+      </section>
+    </main>
+    <footer id="contact">
+      <div class="logo">DERAYO'S FRAGRANCE</div>
+      <p>Fragrance · Body Care · Home Scents</p>
+      <p>
+        Can't find what you want? And still want to place an order? Contact us
+        directly:
+      </p>
+      <p class="social-links">
+        <a
+          class="cta social-button"
+          href="https://wa.me/2347049341097"
+          target="_blank"
+          rel="noopener"
+          aria-label="Contact us on WhatsApp"
+        >
+          <svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="#25D366"
+              d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-1.9c1.9 1 4.1 1.6 6.4 1.6 7.2 0 13-5.7 13-12.9S23.2 3 16 3z"
+            />
+            <path
+              fill="#fff"
+              d="M22.8 18.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1 2.2.9 3.1 1 4.2.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.5z"
+            />
+          </svg>
+          WHATSAPP US
+        </a>
+        <a
+          class="cta social-button"
+          href="https://ig.me/m/op.retired"
+          target="_blank"
+          rel="noopener"
+          aria-label="Contact us on Instagram"
+        >
+          <svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <rect
+              x="3"
+              y="3"
+              width="26"
+              height="26"
+              rx="8"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <circle
+              cx="16"
+              cy="16"
+              r="6"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="3"
+            />
+            <circle cx="23.2" cy="8.8" r="2" fill="currentColor" />
+          </svg>
+          INSTAGRAM DM
+        </a>
+      </p>
+      <p>© <span id="year"></span> DERAYO'S FRAGRANCE. All rights reserved.</p>
+    </footer>
+    <div
+      class="overlay"
+      id="overlay"
+      onclick="if (event.target === this) closeCart();"
+    >
+      <aside class="drawer">
+        <div class="drawerhead">
+          <h2>Your bag</h2>
+          <button class="close" onclick="closeCart()">×</button>
+        </div>
+        <div id="cartItems"></div>
+        <div class="total">
+          <span>Total</span><span id="cartTotal">₦0</span>
+        </div>
+        <div class="payment-options" aria-label="Choose payment method">
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="whatsapp" checked />
+            <span>
+              <strong>WhatsApp order</strong>
+              <small>Confirm availability and delivery before payment.</small>
+            </span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="opay" />
+            <span>
+              <strong>Pay with OPay</strong>
+              <small>Transfer directly, then send your payment proof.</small>
+            </span>
+          </label>
+          <label class="payment-option">
+            <input type="radio" name="paymentMethod" value="card" />
+            <span>
+              <strong>Pay with bank card</strong>
+              <small>Request a secure card payment link on WhatsApp.</small>
+            </span>
+          </label>
+        </div>
+        <div class="opay-details" id="opayDetails">
+          <strong>OPay transfer details</strong><br />
+          Account name: Shotala Mofunoluwa Help<br />
+          Account number: <span id="opayAccount">7049341097</span><br />
+          Bank: OPay
+          <br />
+          <button
+            class="copy-account"
+            type="button"
+            onclick="copyOpayAccount()"
+          >
+            COPY ACCOUNT NUMBER
+          </button>
+        </div>
+        <button class="checkout" onclick="checkout()">
+          <svg class="social-icon" viewBox="0 0 32 32" aria-hidden="true">
+            <path
+              fill="#25D366"
+              d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2 7L3 29l6.4-1.9c1.9 1 4.1 1.6 6.4 1.6 7.2 0 13-5.7 13-12.9S23.2 3 16 3z"
+            />
+            <path
+              fill="#fff"
+              d="M22.8 18.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-1.7-.8-2.8-1.5-3.9-3.4-.3-.5.3-.5.8-1.6.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.8s1.2 3.2 1.4 3.4c.2.2 2.4 3.7 5.9 5.1 2.2.9 3.1 1 4.2.8.7-.1 1.9-.8 2.2-1.5.3-.8.3-1.4.2-1.5-.1-.2-.3-.3-.6-.5z"
+            />
+          </svg>
+          CONTINUE VIA WHATSAPP
+        </button>
+        <p class="note">
+          Product availability must be confirmed before payment. Never send or
+          enter card details in this website.
+        </p>
+      </aside>
+    </div>
+
+    <script>
+      const perfumes = [
+        ["Afnan 9PM", 52999, "Men", "100ml"],
+        ["Lattafa Khamrah", 44999, "Unisex", "100ml"],
+        ["Lattafa Asad", 29999, "Men", "100ml"],
+        ["Armaf Club de Nuit Intense Man", 54999, "Men", "105ml"],
+        ["Versace Eros", 144999, "Men", "100ml"],
+        ["Rabanne 1 Million", 136999, "Men", "100ml"],
+        ["Dior Sauvage EDP", 269999, "Men", "100ml"],
+        ["YSL Libre", 193999, "Women", "90ml"],
+        ["Dior Sauvage Elixir", 329999, "Men", "60ml"],
+        ["Amouage Guidance", 579999, "Women", "100ml"],
+        ["Lattafa Yara", 34500, "Women", "100ml"],
+        ["Lattafa Asad Bourbon", 34999, "Men", "100ml"],
+        ["Lattafa Nebras", 43000, "Unisex", "100ml"],
+        ["Lattafa Qaed Al Fursan", 29000, "Unisex", "90ml"],
+        ["Lattafa Ramz Silver", 20000, "Men", "100ml"],
+        ["Lattafa Maahir Legacy", 45000, "Men", "100ml"],
+        ["Lattafa Angham", 43000, "Women", "100ml"],
+        ["Lattafa Eclaire", 70000, "Women", "100ml"],
+        ["Lattafa His Confession", 51500, "Men", "100ml"],
+        ["Lattafa Ishq Al Shuyukh Gold", 44500, "Unisex", "100ml"],
+        ["Afnan 9PM Rebel", 54000, "Men", "100ml"],
+        ["Afnan Supremacy Collector", 92500, "Men", "100ml"],
+        ["Rasasi Hawas", 55000, "Men", "100ml"],
+        ["Versace Dylan Blue", 104000, "Men", "100ml"],
+        ["Versace Eros Flame", 130000, "Men", "100ml"],
+        ["Versace Pour Homme", 110000, "Men", "100ml"],
+        ["Versace Blue Jeans", 45000, "Men", "75ml"],
+        ["Chanel Bleu de Chanel", 350000, "Men", "100ml"],
+        ["Chanel Coco Mademoiselle", 245000, "Women", "100ml"],
+        ["Tom Ford Black Orchid", 350000, "Unisex", "100ml"],
+        ["Tom Ford Ombre Leather", 350000, "Unisex", "100ml"],
+        ["Gucci Guilty", 180000, "Men", "90ml"],
+        ["YSL Y Eau de Parfum", 200000, "Men", "100ml"],
+        ["Carolina Herrera Good Girl Blush", 200000, "Women", "80ml"],
+        ["Carolina Herrera Good Girl", 190000, "Women", "80ml"],
+        ["Armani Stronger With You", 200000, "Men", "100ml"],
+        ["Armani Acqua di Gio", 180000, "Men", "100ml"],
+        ["Paco Rabanne Phantom", 150000, "Men", "100ml"],
+        ["Lancome La Vie Est Belle", 190000, "Women", "100ml"],
+        ["Creed Aventus", 450000, "Men", "100ml"],
+        ["Prada Luna Rossa Black", 195000, "Men", "100ml"],
+        ["Azzaro The Most Wanted", 145500, "Men", "100ml"],
+        ["Jean Paul Gaultier Le Beau", 149500, "Men", "125ml"],
+        ["Mancera Red Tobacco", 130000, "Unisex", "120ml"],
+        ["Armaf Club de Nuit Woman", 55000, "Women", "105ml"],
+        ["Maison Alhambra Athena", 33500, "Women", "100ml"],
+        ["French Avenue Liquid Brun", 72000, "Men", "100ml"],
+        ["Amouage Epic Man", 249999, "Men", "100ml"],
+        ["Amouage Guidance 46", 734999, "Women", "100ml"],
+        ["Lattafa Fakhar Rose", 35000, "Women", "100ml"],
+        ["Burberry Goddess", 190000, "Women", "100ml"],
+        ["NIVEA MEN Deep Deodorant", null, "deodorant", "150ml"],
+        ["NIVEA MEN Fresh Active Deodorant", null, "deodorant", "150ml"],
+        ["NIVEA MEN Dry Impact Deodorant", null, "deodorant", "150ml"],
+        ["Dove Original Deodorant Spray", null, "deodorant", "150ml"],
+        ["Dove Men+Care Clean Comfort Spray", null, "deodorant", "150ml"],
+        ["AXE Dark Temptation Body Spray", null, "deodorant", "150ml"],
+        ["AXE Apollo Body Spray", null, "deodorant", "150ml"],
+        ["Rexona MEN Cobalt Dry Spray", null, "deodorant", "150ml"],
+        ["Old Spice Captain Body Spray", null, "deodorant", "150ml"],
+        [
+          "Dove Go Fresh Cucumber & Green Tea Spray",
+          null,
+          "deodorant",
+          "150ml",
+        ],
+      ];
+
+      const originalCatalogue = perfumes.map((item) => [...item]);
+
+      //Arrange perfumes alphabetically
+      perfumes.sort((a, b) => a[0].localeCompare(b[0]));
+
+      //Display perdumes on the website
+      const perfumelist = document.getElementById("products");
+
+      // Exact product photographs for the first twenty catalogue items.
+      // Exact product photographs for the first twenty catalogue items.
+      const images = [
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/afnan-9pm/69f2714c-05a8-4b32-b831-36f039508734.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/lattafa-khamrah/1d1b5ca5-d32b-4c67-95a3-9ef2964174d7.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/asad/5c1e3e81-6504-4510-841d-1f38f2748841.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/armaf-club-de-nuit-intense-man/87b9785f-f5fd-4e40-bb5d-3a15c58ee9c7.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/versace-eros-eau-de-parfum-100ml-for-men/0ea18c8d-a096-4f40-828a-d9e88113c7b9.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/rabanne-1-million-eau-de-toilette-100ml-for-men/0c2382ad-3516-45a0-a9a2-4eca2943bf44.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/dior-sauvage-eau-de-parfum-100ml/e955548f-0f92-4be3-97bd-e48facf127c3.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/yves-saint-laurent-libre-eau-de-parfum-90ml/8b782b72-d17d-49b1-821b-f0affe0fb5e9.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/dior-sauvage-elixir-fragrance-for-men/d554bcc3-a564-4d6f-b482-432446e664cc.jpg",
+        "https://gplfxexbhwtbfbltohcu.supabase.co/storage/v1/object/public/products/amouage-guidance-eau-de-parfum-100ml/5035c6ee-fb94-4e9d-873c-6fb2197a0a2d.jpg",
+      ];
+
+      // Photo source pages include Lattafa retailers, Amouage, Prada, Afnan,
+      // Carolina Herrera product retailers, NIVEA, Dove, Rexona, AXE and Old Spice.
+      // Third-party image hosts can change or block external links.
+      // Product photographs from product-specific retailers and brands.
+      // The first ten photo links above are retained from the original website.
+      const extraPhotos = {
+        10: "https://www.pakcosmetics.com/images/content/productimgLarge/YaraEauDeParfum0.jpg",
+        11: "https://perfumeharbour.com/cdn/shop/files/s-l1600-2026-05-08T045858.054_1080x1080_6a25fbde-ab4c-4315-b6c2-484589f69407.jpg",
+        12: "https://momperfume.in/cdn/shop/files/ea24d825fe7a2e6118c175262b5136e6.jpg?v=1700983844",
+        13: "https://www.fraganza.com.co/cdn/shop/files/perfume-qaed-al-fursan-de-lattafa-90-ml-edp-colombia_1024x1024_5f069b18-01f6-49f7-8372-b128a37eb37e_195x195@2x.webp?v=1694733723",
+        14: "https://www.perfumenz.co.nz/cdn/shop/products/lattafa-ramz-silver_700x700.png?v=1679544610",
+        15: "https://assets.beautyhub.co.ke/wp-content/uploads/2024/05/01001305/lattafa-maahir-legacy-eau-de-parfum-100ml-2.jpg",
+        16: "https://parafendri.tn/12846-home_default/lattafa-eau-de-parfum-angham-100ml.jpg",
+        17: "https://perfumeharbour.com/cdn/shop/files/s-l960_14_f62cc140-330b-4a21-be0f-7512f690ea21.webp?v=1795547655",
+        18: "https://lattafa.com/wp-content/uploads/2024/10/His-Confession-copy-scaled.jpg",
+        19: "https://fragranceulove.com/cdn/shop/files/Untitleddesign_13_a0d43573-7203-422f-a2b0-7b30f9b288c3.jpg?v=1760593052",
+        20: "https://www.perfumenz.co.nz/cdn/shop/files/afnan-9pm-rebel_1200x1200.png?v=1743028205",
+        21: "https://oudandbloom.co.uk/cdn/shop/files/Supremacy_Collector_s_Edition_100ml.jpg?v=1781007547",
+        22: "https://media.vperfumes.com/products/rasasi-hawas-men-1-2.webp",
+        23: "https://www.landyschemist.com/media/catalog/product/cache/2ebe87a33dce843eee8d32582a0f0c98/v/e/versace-dylan-blue-eau-de-toilette-100ml.jpg",
+        24: "https://storage.googleapis.com/app-compras-uruguai.firebasestorage.app/media/freeshops/1/products/1789942769661-a054a023-3398-433e-bb59-f9a764827980.jpg",
+        25: "https://cdn.sheeel.com/catalog/product/cache/074f467fdf747a38ab5e8f88243fd86f/v/e/versace-pour-homme-100ml.jpg",
+        26: "https://perfumerackph.com/cdn/shop/products/BlueJeans.jpg?v=1602803119",
+        27: "https://parisgallery.ae/cdn/shop/products/BLEUDECHANEL100Ml.webp?v=1660031683",
+        28: "https://parisgallery.ae/cdn/shop/products/COCOMADEMOISELLE.webp?v=1660038033",
+        29: "https://fnf.co.ke/wp-content/uploads/Tom-Ford-Black-Orchid-Perfume-100ml.jpg",
+        30: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/T/TOM_FORD/P3426001/33245-media_2.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
+        31: "https://media.gucci.com/style/DarkGray_Center_0_0_1200x1200/1545326106/563057_99999_0099_002_100_0000_Light-Gucci-Guilty-Pour-Homme-90ml-eau-de-toilette.jpg",
+        32: "https://dnaperfumo.com/cdn/shop/files/YEDP.png?v=1757908223",
+        33: "https://oechsle.vteximg.com.br/arquivos/ids/27721547-1000-1000/imageUrl_1.jpg?v=639287677713270000",
+        34: "https://www.kindpng.com/picc/m/581-5812913_shoe-bottle-carolina-herrera-good-girl-80ml-hd.png",
+        35: "https://assets.armani.com/image/upload/f_auto,q_auto:best,ar_4:5,w_1350,c_fill/L5617100_NLP_100ML_D_FW2024.jpg",
+        36: "https://perfumegyaan.com/cdn/shop/files/Acqua-Di-Gio-Eau-de-Toilette-for-Men.jpg?v=1788239791",
+        37: "https://lmd.com.co/cdn/shop/files/frasco_phantom_paco_rabanne_robot.webp?v=1777169598",
+        38: "https://parisgallery.ae/cdn/shop/products/3605533286555.jpg?v=1643096095",
+        39: "https://cdn.shopify.com/s/files/1/0738/7706/1942/files/Aventus_100ml_Mobile_1.jpg?v=1788440017",
+        40: "https://www.prada.com/content/dam/pradanux_products/2/2A1/2A1155/2HC5F0Z99/2A1155_2HC5_F0Z99_P_ML100_SLF.png",
+        41: "https://perfumekart.in/wp-content/uploads/2026/12/azzaro-most-wanted-parfum-2.jpeg",
+        42: "https://nysmah-bucket.s3.ap-south-1.amazonaws.com/product/e9dcf648da7b44f7af01cd39711e1f16_1600w.webp",
+        43: "https://frenchfragrance.com/images/thumbnails/570/570/detailed/49/mancera_red_tobacco_unisex_eau_de_parfum_120ml.jpg",
+        44: "https://www.pakcosmetics.com/images/content/productimgLarge/ARMAFClubDeNuitWomanEauDeParfum105ml.jpg",
+        45: "https://emiratesoud.co.uk/cdn/shop/files/Athena-Perfume-100ml-EDP-Maison-Alhambra-176238149.jpg?v=1756919759",
+        46: "https://www.royalsperfume.com/cdn/shop/files/french-avenue-liquid-brun-perfume.webp?v=1742286274",
+        47: "https://parigallery.com/cdn/shop/products/AGE121PER00007.jpg?v=1639402608",
+        48: "https://amouage.com/cdn/shop/files/GUIDANCE_46_100_ML.png?v=1717934901",
+        49: "https://olvio.co.uk/cdn/shop/files/Fakhar_Lattafa_Rose_Gold_Perfumes_100ml_EDP_Bottle_for_Women.jpg?v=1730404890",
+        50: "https://media.sephora.eu/content/dam/gdam/europe/digital/pim/published/B/BURBERRY/P10052709/94477-media_1.jpg?scaleWidth=750&scaleHeight=750&scaleMode=fit",
+      };
+      for (const [index, url] of Object.entries(extraPhotos))
+        images[Number(index)] = url;
+      const deodorantPhotos = [
+        "https://images-us.nivea.com/-/media/miscellaneous/media-center-items/5/1/3/259451-web_1010x1180_transparent_png.png",
+        "https://provita.com.mt/wp-content/uploads/2025/06/4005808300228.jpg",
+        "https://img.nivea.com/-/media/miscellaneous/media-center-items/4/4/4/f51f982603b24ee28f500844a0405c49-web_1010x1180_transparent_png.png",
+        "https://zoracosmetic.com/wp-content/uploads/2023/06/51J3mnTASL._SL1500_.jpg",
+        "https://glowbnb.com/wp-content/uploads/2023/07/Dove-Men-Care-Clean-Comfort-Deodorant-Body-Spray-150ml-800x800.png",
+        "https://cdn.shopify.com/s/files/1/0276/5317/7437/files/AXEDarkTemptationDeodorantBodySpray150ml_1000x.jpg?v=1686234584",
+        "https://www.homegeneral.com.au/cdn/shop/files/w_64369220.jpg?v=1746501858",
+        "https://assets.unileversolutions.com/v1/131977053.png",
+        "https://ecombe.nahdionline.com/media/catalog/product/o/l/old-spice-captain-deodorant-body-spray-150ml-0fjpg.jpg",
+        "https://afsmarketplace.net/cdn/shop/files/null_img_5f6e1de8-795c-41df-bba8-40c3111e4b49.jpg?v=1701234073",
+      ];
+      deodorantPhotos.forEach((url, index) => (images[51 + index] = url));
+
+      // Match photographs to names instead of the sorted card position.
+      // The catalogue is sorted for display, so array indexes would otherwise
+      // associate each photograph with the wrong perfume.
+      const imageByName = new Map();
+      originalCatalogue.forEach((item, index) => {
+        if (images[index]) imageByName.set(item[0], images[index]);
+      });
+
+      const products = perfumes.map((item, id) => ({
+        id,
+        name: item[0],
+        price: item[1],
+        audience: item[2],
+        size: item[3],
+        category:
+          item[2].toLowerCase() === "deodorant" ? "Deodorants" : "Perfumes",
+        image: imageByName.get(item[0]) || null,
+      }));
+
+      let cart = [];
+
+      function money(value) {
+        return value == null
+          ? "Price on request"
+          : "₦" + value.toLocaleString("en-NG");
+      }
+
+      function filterCategory(category) {
+        document.getElementById("category").value =
+          category === "Perfumes"
+            ? "Perfumes"
+            : category === "Deodorants"
+              ? "Deodorants"
+              : "All";
+        render();
+        document.getElementById("shop").scrollIntoView({ behavior: "smooth" });
+      }
+
+      function render() {
+        const search = document
+          .getElementById("search")
+          .value.trim()
+          .toLowerCase();
+        const category = document.getElementById("category").value;
+        const sort = document.getElementById("sort").value;
+
+        let filtered = products.filter((product) => {
+          const matchesSearch =
+            product.name.toLowerCase().includes(search) ||
+            product.audience.toLowerCase().includes(search);
+          const matchesCategory =
+            category === "All" || product.category === category;
+          return matchesSearch && matchesCategory;
+        });
+
+        if (sort === "az") {
+          filtered = [...filtered].sort((a, b) => a.name.localeCompare(b.name));
+        } else if (sort === "low") {
+          filtered = [...filtered].sort(
+            (a, b) => (a.price ?? Infinity) - (b.price ?? Infinity),
+          );
+        } else if (sort === "high") {
+          filtered = [...filtered].sort(
+            (a, b) => (b.price ?? -1) - (a.price ?? -1),
+          );
+        }
+
+        document.getElementById("resultCount").textContent =
+          filtered.length === 1 ? "1 product" : `${filtered.length} products`;
+
+        document.getElementById("products").innerHTML = filtered.length
+          ? filtered
+              .map(
+                (product) => `
+<article class="card">
+  <div class="photo">
+    ${
+      product.image
+        ? `<img loading="lazy" decoding="async" src="${product.image}" alt="${product.name}" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&amp;fit=crop&amp;w=800&amp;q=80'">`
+        : `<div class="no-photo">IMAGE UNAVAILABLE</div>`
+    }
+  </div>
+  <div class="cardbody">
+    <div class="brand">${product.audience}</div>
+    <h3>${product.name}</h3>
+    <div class="desc">${product.category} · ${product.size}</div>
+    <div class="price">${money(product.price)}</div>
+    <button class="add" onclick="addToCart(${product.id})">ADD TO BAG</button>
+  </div>
+</article>`,
+              )
+              .join("")
+          : '<div class="empty">No products found. Try another search or category.</div>';
+      }
+
+      function addToCart(id) {
+        cart[id] = (cart[id] || 0) + 1;
+        updateCart();
+      }
+      function updateCart() {
+        let entries = Object.entries(cart),
+          count = entries.reduce((s, [id, n]) => s + n, 0),
+          total = entries.reduce(
+            (s, [id, n]) => s + products.find((p) => p.id == id).price * n,
+            0,
+          );
+        document.getElementById("bagCount").textContent = count;
+        document.getElementById("cartTotal").textContent = money(total);
+        document.getElementById("cartItems").innerHTML = entries.length
+          ? entries
+              .map(([id, n]) => {
+                let p = products.find((x) => x.id == id);
+                return `<div class="cartrow"><div><strong>${p.name}</strong><div>${money(p.price)} each</div><div class="qty"><button onclick="changeQty(${id},-1)">−</button>${n}<button onclick="changeQty(${id},1)">+</button></div></div><strong>${money(p.price * n)}</strong></div>`;
+              })
+              .join("")
+          : '<p class="note">Your bag is empty. Add something lovely from the collection.</p>';
+      }
+      function changeQty(id, d) {
+        cart[id] = (cart[id] || 0) + d;
+        if (cart[id] <= 0) delete cart[id];
+        updateCart();
+      }
+      function openCart() {
+        document.getElementById("overlay").classList.add("show");
+      }
+      function closeCart() {
+        document.getElementById("overlay").classList.remove("show");
+      }
+      const WHATSAPP_NUMBER = "2347049341097";
+      const OPAY_ACCOUNT_NUMBER = "7049341097";
+      const OPAY_ACCOUNT_NAME = "Shotala Mofunoluwa Help";
+
+      document
+        .querySelectorAll('input[name="paymentMethod"]')
+        .forEach((radio) => {
+          radio.addEventListener("change", () => {
+            document
+              .getElementById("opayDetails")
+              .classList.toggle(
+                "show",
+                radio.value === "opay" && radio.checked,
+              );
+          });
+        });
+
+      function copyOpayAccount() {
+        navigator.clipboard.writeText(OPAY_ACCOUNT_NUMBER).then(
+          () => alert("OPay account number copied."),
+          () => alert("Account number: " + OPAY_ACCOUNT_NUMBER),
+        );
+      }
+
+      function checkout() {
+        let entries = Object.entries(cart);
+        if (!entries.length) {
+          alert("Your bag is empty.");
+          return;
+        }
+        let lines = entries.map(([id, n]) => {
+          let p = products.find((x) => x.id == id);
+          return `${p.name} x ${n} - ${money(p.price * n)}`;
+        });
+        let total = entries.reduce(
+          (s, [id, n]) => s + products.find((p) => p.id == id).price * n,
+          0,
+        );
+        let paymentMethod =
+          document.querySelector('input[name="paymentMethod"]:checked')
+            ?.value || "whatsapp";
+        let paymentText =
+          paymentMethod === "opay"
+            ? "I want to pay with OPay. Please confirm the order before I transfer ₦" +
+              total.toLocaleString("en-NG") +
+              ".\\nOPay account: " +
+              OPAY_ACCOUNT_NAME +
+              " - " +
+              OPAY_ACCOUNT_NUMBER
+            : paymentMethod === "card"
+              ? "I want to pay with a bank card. Please send me a secure payment link."
+              : "I would like to place this order.";
+        let message = encodeURIComponent(
+          "Hello ESSENCE, I would like to order:\\n" +
+            lines.join("\\n") +
+            "\\nTotal: " +
+            money(total) +
+            "\\n" +
+            paymentText,
+        );
+        window.open(
+          "https://wa.me/" + WHATSAPP_NUMBER + "?text=" + message,
+          "_blank",
+        );
+      }
+      document.getElementById("year").textContent = new Date().getFullYear();
+      render();
+      updateCart();
+    </script>
+  </body>
+</html>
