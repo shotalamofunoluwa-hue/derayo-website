@@ -1,0 +1,6 @@
+# Static site: a single self-contained HTML page (inline CSS/JS, no dependencies).
+# There is no framework or package manager, so the "build" just copies the page
+# to dist/index.html so it is served at the site root.
+[build]
+  command = "mkdir -p dist && cp \"DERAYO'S FRAGRACE.html\" dist/index.html"
+  publish = "dist"
